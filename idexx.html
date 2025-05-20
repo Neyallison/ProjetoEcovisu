@@ -1,4 +1,38 @@
 <!-- index.php -->
+
+<?php
+
+
+    include('config.php');
+    MySql::conecter();
+
+
+?>
+
+            <?php  
+            
+require_once('Form.php'); // Certifique-se de que esse arquivo existe com as funções alert() e cadastrar()
+
+if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
+    $nome = trim($_POST['nome']);
+    $email = trim($_POST['email']);
+    $senha = trim($_POST['senha']);
+
+    if ($nome == '') {
+        Form::alert('erro', 'O nome ficou vazio!');
+    } elseif ($email == '') {
+        Form::alert('erro', 'O E-mail ficou vazio!');
+    } elseif ($senha == '') {
+        Form::alert('erro', 'A Senha ficou vazia!');
+    } else {
+        Form::cadastrar($nome, $email, $senha);
+        Form::alert('sucesso', 'Usuário ' . $nome . ' cadastrado com sucesso!');
+    }
+}
+
+                    
+      ?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
