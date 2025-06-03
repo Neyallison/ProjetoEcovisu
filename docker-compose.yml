@@ -2,7 +2,7 @@ services:
   web:
     # build: .
     image: php:8.4.7-apache
-    container_name: php-apache
+    container_name: php-apache-prod
     ports:
       - "80:80"
     restart: on-failure
@@ -15,7 +15,7 @@ services:
 
   metabase:
     image: metabase/metabase:latest
-    container_name: metabase-1
+    container_name: metabase-prod
     hostname: metabase
     volumes:
       - ./m-volume/random:/dev/random:ro
@@ -37,7 +37,7 @@ services:
       retries: 5
   postgres:
     image: postgres:latest
-    container_name: postgres
+    container_name: postgres-prod
     hostname: postgres
     environment:
       POSTGRES_USER: metabase
