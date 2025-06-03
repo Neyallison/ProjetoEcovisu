@@ -3,15 +3,15 @@
 <?php
 
 
-    include('config.php');
-    MySql::conecter();
+    include('./classes/config.php');
+    // MySql::conecter();
 
 
 ?>
 
             <?php  
             
-require_once('Form.php'); // Certifique-se de que esse arquivo existe com as funções alert() e cadastrar()
+// require_once('./classes/Form.php'); // Certifique-se de que esse arquivo existe com as funções alert() e cadastrar()
 
 if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
     $nome = trim($_POST['nome']);
