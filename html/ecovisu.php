@@ -1,27 +1,32 @@
 <?php 
+include 'vendor/autoload.php';
 
-echo "<h1>Olá</h1>";
+use Lcobucci\JWT\Configuration;
+use Lcobucci\JWT\Signer\Key\InMemory;
+use Lcobucci\JWT\Signer\Hmac\Sha256;
 
-require_once __DIR__ . '/vendor/autoload.php';
+$metabaseSiteUrl = 'metabase:3000';
 
- $metabaseSiteUrl = 'metabase';
-        $metabaseSecretKey = 'YOUR_SECRET_KEY';
+// Substituir por sua chave de api da instância do metabase local,
+// No ambiente de produção a chave de API não pode ser colocoada no repositório.
+$metabaseSecretKey = 'sua_chave_de_api';
 
-        $signer = new \Lcobucci\JWT\Signer\Hmac\Sha256();
-        $token = (new \Lcobucci\JWT\Builder())
-            ->set('resource', ['dashboard' => 1])
-            ->set('params', ['your_custom_param' => 0])
-            ->sign($signer, $metabaseSecretKey)
-            ->getToken();
+$config = Configuration::forSymmetricSigner(new Sha256(), InMemory::plainText($metabaseSecretKey));
 
-        $iframeUrl = "$metabaseSiteUrl/embed/dashboard/$token#bordered=true&titled=true";
+$token = ( $config-> builder())
+    ->withClaim('resource', ['dashboard' => 1])
+    ->withClaim('params', (object)[])
+    ->getToken($config->signer(), $config->signingKey());
 
+$iframeUrl = $metabaseSiteUrl . "/embed/dashboard/" . $token->toString() . "#bordered=true&titled=true";
 
 ?>
-
- <iframe
-        src="<?php echo $iframeUrl ?>" frameborder="0"
-        width="100%"
-        height="800"
-        allowtransparency
+<style>
+    iframe {
+    width: 100%;
+    height: 100vh;
+  }
+</style>
+<iframe
+  src="<?php echo $iframeUrl ?>" frameborder="0" 
 ></iframe>
