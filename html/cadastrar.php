@@ -50,7 +50,11 @@ if (isset($_POST['acao'])) {
                 <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
 
                 <div class="botoes">
+                    <?php
+                          echo '<a href="index.php" class="btn-voltar">Voltar</a>';
+                        ?>
                     <button type="submit" name="acao">Cadastrar</button>
+                    
                 </div>
             </form>
 

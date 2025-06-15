@@ -40,12 +40,41 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
         <div class="info-box">
             <p>A ***** é um site de gerenciamento e análise de dados de resíduos sólidos especialmente em relação à coleta seletiva.</p>
         </div>
+        
 
         <div class="login-box">
             <!-- Espaço reservado para a LOGO -->
             <div class="logo-placeholder"></div>
 
             <form method="post" action="login.php">
+                
+             <!-- mensagem de email e senha invalida, caso ocorra isso (a intancia do comando ta no arquivo login.php-->
+              <?php session_start(); ?>
+    <?php if (isset($_SESSION['erro_login'])): ?>
+        <div style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            border-radius: 5px;
+            padding: 12px 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        ">
+            <div style="display: flex; align-items: center;">
+                <span style="margin-right: 10px;">⚠️</span>
+                <?= $_SESSION['erro_login']; ?>
+            </div>
+            <span style="cursor: default;">&times;</span>
+        </div>
+        <?php unset($_SESSION['erro_login']); ?>
+    <?php endif; ?>
+
+
+
                 <label for="email">E-mail</label>
                 <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
 
@@ -56,7 +85,10 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
 
                 <div class="botoes">
                     <button type="submit">Entrar</button>
-                     <a href="cadastrar.html" class="btn-cadastrar">Cadastrar</a>
+                     <?php
+                          echo '<a href="cadastrar.php" class="btn-cadastrar">Cadastrar</a>';
+                        ?>
+
                 </div>
             </form>
 
