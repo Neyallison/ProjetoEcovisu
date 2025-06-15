@@ -23,8 +23,8 @@ class Form {
                 return;
             }
 
-            // Insere novo usuário com data de nascimento
-            $sql = $pdo->prepare("INSERT INTO usuarios (nome, data_nascimento, email, senha) VALUES (?, ?, ?, ?)");
+            // Insere novo usuário 
+            $sql = $pdo->prepare("INSERT INTO usuarios (usuario_nome, data_nascimento, email, senha) VALUES (?, ?, ?, ?)");
             $senhaCriptografada = password_hash($senha, PASSWORD_DEFAULT);
             $sql->execute([$nome, $data_nasc, $email, $senhaCriptografada]);
 
@@ -34,5 +34,18 @@ class Form {
             self::alert('erro', 'Erro ao cadastrar: ' . $e->getMessage());
         }
     }
+           
+
+
+
+
+
+
+
+
+
+
+
+
 }
 ?>
