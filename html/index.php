@@ -1,18 +1,14 @@
-<!-- index.php -->
+
 
 <?php
 
+include('classes/config.php');
+include('classes/mysql.php');
 
-    include('./classes/config.php');
-    // MySql::conecter();
-
-
-?>
-
-            <?php  
+MySql::conecter();
             
-// require_once('./classes/Form.php'); // Certifique-se de que esse arquivo existe com as funções alert() e cadastrar()
-
+require_once('classes/Form.php');
+ // Certifique-se de que esse arquivo existe com as funções alert() e cadastrar()
 if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
     $nome = trim($_POST['nome']);
     $email = trim($_POST['email']);
@@ -30,8 +26,7 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
     }
 }
 
-                    
-      ?>
+?>
 
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -47,7 +42,7 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
         </div>
 
         <div class="login-box">
-            <!-- Espaço reservado para a LOGO (árvore) -->
+            <!-- Espaço reservado para a LOGO -->
             <div class="logo-placeholder"></div>
 
             <form method="post" action="login.php">
@@ -57,10 +52,11 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
                 <label for="senha">Senha</label>
                 <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
 
-                <a href="#" class="recuperar">Gerar nova senha?</a>
+               
 
                 <div class="botoes">
                     <button type="submit">Entrar</button>
+                     <a href="cadastrar.html" class="btn-cadastrar">Cadastrar</a>
                 </div>
             </form>
 
