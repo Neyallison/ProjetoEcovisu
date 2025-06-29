@@ -9,6 +9,7 @@ services:
     volumes:
       - ./html:/var/www/html
       - ./apache/conf:/etc/apache2/sites-available/
+      - ./php/php.ini:/etc/php/
     command: >
       bash -c "a2enmod rewrite && apache2-foreground"
                 # apt-get install -y git curl zip unzip &&

@@ -10,9 +10,9 @@ $print= function($class){
 
 spl_autoload_register($print);
 
-define('HOST','localhost');
-define('DATABASE','usuario');
-define('USER','root');
-define('PASSWORD','');
+define('HOST','postgres:5432');
+define('DATABASE','metabaseappdb');
+define('USER','metabase');
+define('PASSWORD','mysecretpassword');
 
 ?>
