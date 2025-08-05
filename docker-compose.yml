@@ -6,6 +6,7 @@ services:
     ports:
       - "80:80"
     restart: on-failure
+    env_file: ".env"
     volumes:
       - ./html:/var/www/html
       - ./apache/conf:/etc/apache2/sites-available/
@@ -36,6 +37,7 @@ services:
       interval: 15s
       timeout: 5s
       retries: 5
+
   postgres:
     image: postgres:latest
     container_name: postgres-prod
@@ -46,6 +48,8 @@ services:
       POSTGRES_PASSWORD: mysecretpassword
     networks:
       - metanet1
+    ports:
+      - 5432:5432
 networks:
   metanet1:
     driver: bridge

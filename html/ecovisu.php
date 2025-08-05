@@ -9,9 +9,10 @@ $metabaseSiteUrl = 'metabase:3000';
 
 // Substituir por sua chave de api da instância do metabase local,
 // No ambiente de produção a chave de API não pode ser colocoada no repositório.
-$metabaseSecretKey = 'sua_chave_de_api';
+$metabaseSecretKey = $_ENV["METABASEKEY"];
 
 $config = Configuration::forSymmetricSigner(new Sha256(), InMemory::plainText($metabaseSecretKey));
+
 
 $token = ( $config-> builder())
     ->withClaim('resource', ['dashboard' => 1])
