@@ -4,32 +4,61 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitcceae5f9c8196c5731d105a4687683f3
+class ComposerStaticInit41b587d46a8f6b9e0738815b0dbb1de8
 {
+    public static $files = array (
+        '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
+        '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
+        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
         'S' => 
         array (
-            'StellaMaris\\Clock\\' => 18,
+            'Symfony\\Polyfill\\Php80\\' => 23,
+            'Symfony\\Polyfill\\Mbstring\\' => 26,
+            'Symfony\\Polyfill\\Ctype\\' => 23,
         ),
         'P' => 
         array (
             'Psr\\Clock\\' => 10,
+            'PhpOption\\' => 10,
         ),
         'L' => 
         array (
             'Lcobucci\\JWT\\' => 13,
             'Lcobucci\\Clock\\' => 15,
         ),
+        'G' => 
+        array (
+            'GrahamCampbell\\ResultType\\' => 26,
+        ),
+        'D' => 
+        array (
+            'Dotenv\\' => 7,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'StellaMaris\\Clock\\' => 
+        'Symfony\\Polyfill\\Php80\\' => 
         array (
-            0 => __DIR__ . '/..' . '/stella-maris/clock/src',
+            0 => __DIR__ . '/..' . '/symfony/polyfill-php80',
+        ),
+        'Symfony\\Polyfill\\Mbstring\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
+        ),
+        'Symfony\\Polyfill\\Ctype\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/symfony/polyfill-ctype',
         ),
         'Psr\\Clock\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/clock/src',
+        ),
+        'PhpOption\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/phpoption/phpoption/src/PhpOption',
         ),
         'Lcobucci\\JWT\\' => 
         array (
@@ -39,18 +68,31 @@ class ComposerStaticInitcceae5f9c8196c5731d105a4687683f3
         array (
             0 => __DIR__ . '/..' . '/lcobucci/clock/src',
         ),
+        'GrahamCampbell\\ResultType\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/graham-campbell/result-type/src',
+        ),
+        'Dotenv\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/vlucas/phpdotenv/src',
+        ),
     );
 
     public static $classMap = array (
+        'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'PhpToken' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/PhpToken.php',
+        'Stringable' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Stringable.php',
+        'UnhandledMatchError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
+        'ValueError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitcceae5f9c8196c5731d105a4687683f3::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitcceae5f9c8196c5731d105a4687683f3::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitcceae5f9c8196c5731d105a4687683f3::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit41b587d46a8f6b9e0738815b0dbb1de8::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit41b587d46a8f6b9e0738815b0dbb1de8::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit41b587d46a8f6b9e0738815b0dbb1de8::$classMap;
 
         }, null, ClassLoader::class);
     }

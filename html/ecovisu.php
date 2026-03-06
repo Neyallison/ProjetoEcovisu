@@ -1,33 +1,53 @@
-<?php 
-include 'vendor/autoload.php';
+<?php
+ 
 
+
+require __DIR__ . '/vendor/autoload.php';
+
+use Dotenv\Dotenv;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Key\InMemory;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 
-$metabaseSiteUrl = 'metabase:3000';
-
-// Substituir por sua chave de api da instância do metabase local,
-// No ambiente de produção a chave de API não pode ser colocoada no repositório.
-$metabaseSecretKey = $_ENV["METABASEKEY"];
-
-$config = Configuration::forSymmetricSigner(new Sha256(), InMemory::plainText($metabaseSecretKey));
+$dotenv = Dotenv::createUnsafeImmutable(__DIR__);
+$dotenv->load();
 
 
-$token = ( $config-> builder())
-    ->withClaim('resource', ['dashboard' => 1])
+
+$METABASE_SECRET_KEY = $_ENV['METABASEKEY'] ?? null;
+
+
+
+if (!$METABASE_SECRET_KEY) {
+    die('METABASEKEY não definida no .env');
+}
+
+$config = Configuration::forSymmetricSigner(
+    new Sha256(),
+    InMemory::plainText($METABASE_SECRET_KEY)
+);
+$now = new DateTimeImmutable();
+
+$token = $config->builder()
+    ->issuedAt($now)
+    ->expiresAt($now->modify('+10 minutes'))
+    ->withClaim('resource', ['dashboard' => 2])
     ->withClaim('params', (object)[])
     ->getToken($config->signer(), $config->signingKey());
 
-$iframeUrl = $metabaseSiteUrl . "/embed/dashboard/" . $token->toString() . "#bordered=true&titled=true";
+$jwt = $token->toString();
 
+$iframeUrl = "http://localhost:3000/embed/dashboard/$jwt#bordered=true&titled=true";
 ?>
-<style>
-    iframe {
-    width: 100%;
-    height: 100vh;
-  }
-</style>
+
+<!DOCTYPE html>
+<html>
+<body style="margin:0">
+
 <iframe
-  src="<?php echo $iframeUrl ?>" frameborder="0" 
-></iframe>
+src="<?php echo $iframeUrl; ?>"
+style="width:100%;height:100vh;border:none;">
+</iframe>
+
+</body>
+</html>

@@ -86,7 +86,7 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
                 <div class="botoes">
                     <button type="submit">Entrar</button>
                      <?php
-                          echo '<a href="cadastrar.php" class="btn-cadastrar">Cadastrar</a>';
+                          echo '<a href="ecovisu.php" class="btn-cadastrar">Cadastrar</a>';
                         ?>
 
                 </div>
