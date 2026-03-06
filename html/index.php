@@ -2,8 +2,8 @@
 
 <?php
 
-include('classes/config.php');
-include('classes/mysql.php');
+//include('classes/config.php');
+// include('classes/mysql.php');
 
 MySql::conecter();
             
