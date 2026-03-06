@@ -5,7 +5,7 @@
 //include('classes/config.php');
 // include('classes/mysql.php');
 
-MySql::conecter();
+//MySql::conecter();
             
 require_once('classes/Form.php');
  // Certifique-se de que esse arquivo existe com as funções alert() e cadastrar()
