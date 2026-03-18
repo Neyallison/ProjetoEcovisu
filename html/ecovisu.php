@@ -15,6 +15,7 @@ $dotenv->load();
 
 
 $METABASE_SECRET_KEY = $_ENV['METABASEKEY'] ?? null;
+$METABASE_URL = $_ENV['METABASE_URL'] ?? 'http://localhost:3000';
 
 
 
@@ -37,7 +38,7 @@ $token = $config->builder()
 
 $jwt = $token->toString();
 
-$iframeUrl = "http://localhost:3000/embed/dashboard/$jwt#bordered=true&titled=true";
+$iframeUrl = "$METABASE_URL/embed/dashboard/$jwt#bordered=true&titled=true";
 ?>
 
 <!DOCTYPE html>
