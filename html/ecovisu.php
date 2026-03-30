@@ -1,6 +1,4 @@
 <?php
- 
-
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -12,12 +10,13 @@ use Lcobucci\JWT\Signer\Hmac\Sha256;
 $dotenv = Dotenv::createUnsafeImmutable(__DIR__);
 $dotenv->load();
 
-
-
 $METABASE_SECRET_KEY = $_ENV['METABASEKEY'] ?? null;
-$METABASE_URL = $_ENV['METABASE_URL'] ?? 'http://localhost:3000';
 
+// URL interna (opcional, usada pelo servidor)
+$METABASE_INTERNAL_URL = $_ENV['METABASE_INTERNAL_URL'] ?? 'http://metabase-prod:3000';
 
+// URL pública (usada no iframe)
+$PUBLIC_METABASE_URL = "http://187.77.245.4:3000";
 
 if (!$METABASE_SECRET_KEY) {
     die('METABASEKEY não definida no .env');
@@ -27,18 +26,20 @@ $config = Configuration::forSymmetricSigner(
     new Sha256(),
     InMemory::plainText($METABASE_SECRET_KEY)
 );
+
 $now = new DateTimeImmutable();
 
 $token = $config->builder()
     ->issuedAt($now)
-    ->expiresAt($now->modify('+10 minutes'))
-    ->withClaim('resource', ['dashboard' => 2])
+    ->expiresAt($now->modify('+1 day'))
+    ->withClaim('resource', ['dashboard' => 1])
     ->withClaim('params', (object)[])
     ->getToken($config->signer(), $config->signingKey());
 
 $jwt = $token->toString();
 
-$iframeUrl = "$METABASE_URL/embed/dashboard/$jwt#bordered=true&titled=true";
+// 🔥 usando a URL pública aqui
+$iframeUrl = "$PUBLIC_METABASE_URL/embed/dashboard/$jwt#bordered=true&titled=true";
 ?>
 
 <!DOCTYPE html>
@@ -46,9 +47,37 @@ $iframeUrl = "$METABASE_URL/embed/dashboard/$jwt#bordered=true&titled=true";
 <body style="margin:0">
 
 <iframe
-src="<?php echo $iframeUrl; ?>"
-style="width:100%;height:100vh;border:none;">
+    id="mb-frame"
+    src="<?php echo $iframeUrl; ?>" 
+    style="width:100%;height:100vh;border:none;">
 </iframe>
+
+<script>
+async function atualizarIframe() {
+    try {
+        const res = await fetch('novo-token.php');
+        
+        if (!res.ok) {
+            console.error('Erro ao buscar token');
+            return;
+        }
+
+        const url = await res.text();
+        console.log('Nova URL:', url);
+
+        document.getElementById('mb-frame').src = url;
+
+    } catch (e) {
+        console.error('Erro no fetch:', e);
+    }
+}
+
+// carrega ao abrir
+atualizarIframe();
+
+// renova antes de expirar
+setInterval(atualizarIframe, 9 * 60 * 1000);
+</script>
 
 </body>
 </html>
