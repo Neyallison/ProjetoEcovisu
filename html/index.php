@@ -44,7 +44,7 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
 
         <div class="login-box">
             <!-- Espaço reservado para a LOGO -->
-            <div class="logo-placeholder"></div>
+            <img class="logo-placeholder" src="./img/ecoartia.webp" alt="logo da ecoartia"></img>
 
             <form method="post" action="login.php">
                 
@@ -93,8 +93,8 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
 
             <div class="contato">
                 <p>Central de Atendimento<br>
-                (85) 3101-7801 / 4541 / 3847<br>
-                atendimento@seplag.ce.gov.br</p>
+                (74) 99999-9999<br>
+                email@email.com</p>
             </div>
         </div>
     </div>
