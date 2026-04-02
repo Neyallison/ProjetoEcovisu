@@ -8,7 +8,7 @@ body {
 
 .container {
     display: flex;
-    height: 90vh;
+    height: 100vh;
 }
 
 /* LADO ESQUERDO (Informações + blocos coloridos) */
