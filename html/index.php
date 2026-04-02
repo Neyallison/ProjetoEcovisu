@@ -25,7 +25,7 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
         Form::alert('sucesso', 'Usuário ' . $nome . ' cadastrado com sucesso!');
     }
 }
-
+    
 ?>
 
 <!DOCTYPE html>
@@ -101,10 +101,10 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
     </div>
 
     <!-- Espaço reservado para os ícones na parte inferior -->
-    <div class="icones-rodape">
+    <!-- <div class="icones-rodape">
         <div class="icone-placeholder"></div>
         <div class="icone-placeholder"></div>
         <div class="icone-placeholder"></div>
-    </div>
+    </div> -->
 </body>
 </html>
