@@ -1,4 +1,4 @@
-
+<?php session_start(); ?>
 
 <?php
 
@@ -49,7 +49,6 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
             <form method="post" action="login.php">
                 
              <!-- mensagem de email e senha invalida, caso ocorra isso (a intancia do comando ta no arquivo login.php-->
-              <?php session_start(); ?>
     <?php if (isset($_SESSION['erro_login'])): ?>
         <div style="
             display: flex;
