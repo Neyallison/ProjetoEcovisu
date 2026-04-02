@@ -71,9 +71,9 @@ body {
 
 /* Logo (invisível mas com espaço reservado) */
 .logo-placeholder {
-    width: 200px;
-    height: 100px;
-    background-color: #dddddd;
+    width: 230px;
+    height: 230px;
+    /* background-color: #dddddd; */
     border-radius: 50%;
     margin-bottom: 20px;
 }
