@@ -34,11 +34,12 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
     <meta charset="UTF-8">
     <title>Sistema de Coleta Seletiva</title>
     <link rel="stylesheet" href="form.css">
+     <link rel="icon" type="image/x-icon" href="/img/ecoartia.webp">
 </head>
 <body>
     <div class="container">
         <div class="info-box">
-            <p>A ***** é um site de gerenciamento e análise de dados de resíduos sólidos especialmente em relação à coleta seletiva.</p>
+            <p>O Ecovisu é um site de gerenciamento e análise de dados de resíduos sólidos especialmente em relação à coleta seletiva.</p>
         </div>
         
 
