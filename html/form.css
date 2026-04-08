@@ -112,6 +112,7 @@ input {
 
 .botoes button {
     background-color: #2ca66c;
+    font-size: 14pt;
     color: white;
     border: none;
     padding: 10px 25px;
