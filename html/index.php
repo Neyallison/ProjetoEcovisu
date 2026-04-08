@@ -74,18 +74,18 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
 
 
 
-                <label for="email">E-mail</label>
+                <!-- <label for="email">E-mail</label>
                 <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
 
                 <label for="senha">Senha</label>
-                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required> -->
 
                
 
                 <div class="botoes">
                     <button type="submit">Entrar</button>
                      <?php
-                          echo '<a href="ecovisu.php" class="btn-cadastrar">Cadastrar</a>';
+                        //   echo '<a href="ecovisu.php" class="btn-cadastrar">Cadastrar</a>';
                         ?>
 
                 </div>
