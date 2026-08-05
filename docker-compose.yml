@@ -10,7 +10,7 @@ services:
       - ./html:/var/www/html
       - ./apache/conf:/etc/apache2/sites-available
       - ./php/php.ini:/usr/local/etc/php/php.ini
-    command: bash -c "a2enmod rewrite && apache2-foreground"
+    command: bash -c "a2enmod rewrite ssl headers && apache2-foreground"
     networks:
       - metanet1
 

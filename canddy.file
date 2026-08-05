@@ -1,0 +1,7 @@
+ecovisu.com, www.ecovisu.com {
+    reverse_proxy web:80
+}
+
+app.ecovisu.com {
+  reverse_proxy 127.0.0.1:80
+}

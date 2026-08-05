@@ -15,7 +15,12 @@ body {
 .info-box {
     flex: 1;
     width: 55%;
-    background-color: #2ca66c;
+     background-image: url("./img/imagemm.png");
+         background-color: #2ca66c;
+     background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
     /* clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%); */
     position: relative;
     display: flex;
@@ -33,7 +38,7 @@ body {
     border-radius: 5px;
 }
 
-/* Quadrado vermelho no topo */
+/* Quadrado vermelho no topo 
 .info-box::before {
     content: '';
     position: absolute;
@@ -42,9 +47,9 @@ body {
     background-color: #e53935;
     width: 45px;
     height: 70px;
-}
+}*/
 
-/* Quadrado amarelo embaixo */
+/* Quadrado amarelo embaixo 
 .info-box::after {
     content: '';
     position: absolute;
@@ -53,12 +58,12 @@ body {
     background-color: #fdd835;
     width: 45px;
     height: 70px;
-}
+} */
 
 /* LADO DIREITO (Formulário) */
 .login-box {
     flex: 1;
-    background-color: #c2d1a3;
+    /*background-color: #c2d1a3; */
     width: 100%;
     display: flex;
     flex-direction: column;

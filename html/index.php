@@ -32,14 +32,14 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Sistema de Coleta Seletiva</title>
+    <title>Sistema de Gestão Ambiental</title>
     <link rel="stylesheet" href="form.css">
      <link rel="icon" type="image/x-icon" href="/img/ecoartia.webp">
 </head>
 <body>
     <div class="container">
         <div class="info-box">
-            <p>O Ecovisu é um site de gerenciamento e análise de dados de resíduos sólidos especialmente em relação à coleta seletiva.</p>
+            <!--<p>O Ecovisu é um site de gerenciamento e análise de dados de reflorestamento e resíduos sólidos especialmente em relação à coleta seletiva.</p> -->
         </div>
         
 
@@ -47,7 +47,7 @@ if (isset($_POST['acao']) && $_POST['form'] == 'f_form') {
             <!-- Espaço reservado para a LOGO -->
             <img class="logo-placeholder" src="./img/ecoartia.webp" alt="logo da ecoartia"></img>
 
-            <form method="post" action="login.php">
+            <form method="post" action="ecovisu.php">
                 
              <!-- mensagem de email e senha invalida, caso ocorra isso (a intancia do comando ta no arquivo login.php-->
     <?php if (isset($_SESSION['erro_login'])): ?>
