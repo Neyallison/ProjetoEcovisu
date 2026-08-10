@@ -4,39 +4,56 @@ services:
     container_name: php-apache-prod
     ports:
       - "80:80"
+      - "443:443"   # <-- Adicionado
+
     restart: on-failure
+
     env_file: .env
+
     volumes:
       - ./html:/var/www/html
       - ./apache/conf:/etc/apache2/sites-available
       - ./php/php.ini:/usr/local/etc/php/php.ini
-    command: bash -c "a2enmod rewrite ssl headers && apache2-foreground"
+      - /etc/letsencrypt:/etc/letsencrypt:ro   # <-- Adicionado
+
+    command: bash -c "a2enmod rewrite ssl headers proxy proxy_http proxy_wstunnel && a2ensite httpd.conf && a2ensite default-ssl.conf && apache2-foreground"
+    
+
     networks:
       - metanet1
 
   postgres:
     image: postgres:15
     container_name: postgres-prod
+
     restart: always
+
     environment:
       POSTGRES_USER: metabase
       POSTGRES_PASSWORD: mysecretpassword
       POSTGRES_DB: metabaseappdb
+
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
     ports:
       - "5432:5432"
+
     networks:
       - metanet1
 
   metabase:
     image: metabase/metabase:latest
     container_name: metabase-prod
+
     restart: always
+
     depends_on:
       - postgres
+
     ports:
       - "3000:3000"
+
     environment:
       MB_DB_TYPE: postgres
       MB_DB_DBNAME: metabaseappdb
@@ -44,6 +61,7 @@ services:
       MB_DB_USER: metabase
       MB_DB_PASS: mysecretpassword
       MB_DB_HOST: postgres-prod
+
     networks:
       - metanet1
 

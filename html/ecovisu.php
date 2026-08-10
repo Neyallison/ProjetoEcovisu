@@ -16,7 +16,7 @@ $METABASE_SECRET_KEY = $_ENV['METABASEKEY'] ?? null;
 $METABASE_INTERNAL_URL = $_ENV['METABASE_INTERNAL_URL'] ?? 'http://metabase-prod:3000';
 
 // URL pública (usada no iframe)
-$PUBLIC_METABASE_URL = "http://187.77.245.4:3000";
+$PUBLIC_METABASE_URL = "https://ecovisu.com:3000";
 
 if (!$METABASE_SECRET_KEY) {
     die('METABASEKEY não definida no .env');
